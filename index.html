@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<div id="app" style="display:none;">
+    <p>My Money: $<span id="money">0</span></p>
+
+    <button onclick="increaseCount()">Increase</button>
+    <button onclick="decreaseCount()">Decrease</button>
+</div>
+
+<script>
+const secretCode = "1234";
+
+// LOCK SCREEN FIRST
+let code = prompt("Enter access code:");
+
+if (code !== secretCode) {
+    document.body.innerHTML = `
+        <div style="
+            position:fixed;
+            inset:0;
+            background:red;
+            color:white;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            flex-direction:column;
+            font-size:40px;
+            font-family:Arial;
+        ">
+            <h1>⚠ ACCESS DENIED ⚠</h1>
+        </div>
+    `;
+} else {
+    document.getElementById("app").style.display = "block";
+}
+
+// LOAD SAVED MONEY
+let money = localStorage.getItem("money");
+
+if (money === null) {
+    money = 0;
+} else {
+    money = parseInt(money);
+}
+
+document.getElementById("money").textContent = money;
+
+function updateDisplay() {
+    document.getElementById("money").textContent = money;
+    localStorage.setItem("money", money);
+}
+
+function increaseCount() {
+    money++;
+    updateDisplay();
+}
+
+function decreaseCount() {
+    money--;
+    updateDisplay();
+}
+</script>
+
+</body>
+</html>
